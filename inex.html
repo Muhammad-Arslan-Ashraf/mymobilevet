@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Mobile Vet</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- Swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      .hero-gradient {
+        background: linear-gradient(135deg, #ffffff 0%, #f5f8f7 100%);
+      }
+
+      .nav-shadow {
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+      }
+
+      .card-shadow {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      }
+
+      .soft-shadow {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .green-gradient {
+        background: linear-gradient(135deg, #12c37c, #0fa968);
+      }
+
+      .blue-gradient {
+        background: linear-gradient(135deg, #102b63, #081b46);
+      }
+
+      .curve-section {
+        border-top-left-radius: 70px;
+        border-top-right-radius: 70px;
+        margin-top: -50px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .paw {
+        position: absolute;
+        opacity: 0.05;
+        font-size: 60px;
+        color: #12c37c;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .service-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .transition-all-custom {
+        transition: all 0.35s ease;
+      }
+
+      .sticky-active {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+      }
+
+      .swiper-pagination-bullet {
+        background: #12c37c !important;
+      }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        color: #0f2d63 !important;
+      }
+
+      @media (max-width: 768px) {
+        .curve-section {
+          border-top-left-radius: 35px;
+          border-top-right-radius: 35px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-slate-800">
+    <!-- ========================= -->
+    <!-- Navbar -->
+    <!-- ========================= -->
+
+    <header
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+    >
+      <div class="container mx-auto px-6 lg:px-10">
+        <div class="flex items-center justify-between py-5">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3">
+            <div
+              class="w-12 h-12 rounded-xl border-2 border-emerald-500 flex items-center justify-center text-emerald-500"
+            >
+              <i class="fa-solid fa-paw text-xl"></i>
+            </div>
+
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#102b63]">
+                My Mobile Vet
+              </h1>
+            </div>
+          </a>
+
+          <!-- Desktop Menu -->
+          <nav class="hidden lg:flex items-center gap-10 font-medium">
+            <a href="#" class="hover:text-emerald-500 transition">About</a>
+            <a href="#" class="hover:text-emerald-500 transition">Services</a>
+            <a href="#" class="hover:text-emerald-500 transition"
+              >Service Area</a
+            >
+            <a href="#" class="hover:text-emerald-500 transition">Contact</a>
+          </nav>
+
+          <!-- Right -->
+          <div class="hidden lg:flex items-center gap-5">
+            <div class="flex items-center gap-4 text-lg">
+              <a href="#" class="text-pink-500 hover:scale-110 transition">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+
+              <a href="#" class="text-blue-600 hover:scale-110 transition">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+
+              <a href="#" class="text-sky-500 hover:scale-110 transition">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+            </div>
+
+            <a
+              href="#"
+              class="green-gradient text-white px-6 py-3 rounded-full font-semibold hover:scale-105 transition-all-custom"
+            >
+              <i class="fa-solid fa-phone mr-2"></i>
+              0488 552 291
+            </a>
+          </div>
+
+          <!-- Mobile Toggle -->
+          <button id="menu-btn" class="lg:hidden text-2xl text-[#102b63]">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+        <div class="flex flex-col p-6 gap-5 font-medium">
+          <a href="#">About</a>
+          <a href="#">Services</a>
+          <a href="#">Service Area</a>
+          <a href="#">Contact</a>
+
+          <a
+            href="#"
+            class="green-gradient text-white px-5 py-3 rounded-full text-center"
+          >
+            Call Now
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================= -->
+    <!-- Hero Section -->
+    <!-- ========================= -->
+
+    <section
+      class="hero-gradient relative overflow-hidden pt-36 lg:pt-44 pb-28"
+    >
+      <!-- Decorative Paw -->
+      <div class="paw top-40 left-10">
+        <i class="fa-solid fa-paw"></i>
+      </div>
+
+      <div class="paw bottom-20 right-10">
+        <i class="fa-solid fa-paw"></i>
+      </div>
+
+      <div class="container mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-14 items-center">
+          <!-- Left -->
+          <div class="reveal">
+            <h1
+              class="text-5xl lg:text-7xl font-extrabold leading-tight text-[#102b63]"
+            >
+              Compassionate
+              <span class="text-emerald-500"> Veterinary Care, </span>
+              Delivered to You
+            </h1>
+
+            <p class="mt-8 text-lg leading-8 text-slate-600 max-w-xl">
+              My Mobile Vet brings expert veterinary care directly to your
+              doorstep, ensuring stress-free visits and personalized attention
+              for your pets.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-5 mt-10">
+              <a
+                href="#"
+                class="green-gradient text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition-all-custom"
+              >
+                Discover Services
+                <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+
+              <a
+                href="#"
+                class="border border-[#102b63] text-[#102b63] px-8 py-4 rounded-full font-semibold hover:bg-[#102b63] hover:text-white transition-all-custom"
+              >
+                Find Out More
+              </a>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="grid sm:grid-cols-3 gap-5 mt-12">
+              <div
+                class="bg-white rounded-2xl p-5 soft-shadow hover:-translate-y-1 transition-all-custom"
+              >
+                <div class="text-emerald-500 text-2xl mb-3">
+                  <i class="fa-solid fa-shield-heart"></i>
+                </div>
+
+                <h3 class="font-bold text-[#102b63]">
+                  Experienced Veterinarian
+                </h3>
+              </div>
+
+              <div
+                class="bg-white rounded-2xl p-5 soft-shadow hover:-translate-y-1 transition-all-custom"
+              >
+                <div class="text-emerald-500 text-2xl mb-3">
+                  <i class="fa-solid fa-house"></i>
+                </div>
+
+                <h3 class="font-bold text-[#102b63]">At-Home Convenience</h3>
+              </div>
+
+              <div
+                class="bg-white rounded-2xl p-5 soft-shadow hover:-translate-y-1 transition-all-custom"
+              >
+                <div class="text-emerald-500 text-2xl mb-3">
+                  <i class="fa-regular fa-heart"></i>
+                </div>
+
+                <h3 class="font-bold text-[#102b63]">Compassionate Care</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Image -->
+          <div class="relative reveal">
+            <div
+              class="absolute -top-10 -right-10 w-72 h-72 bg-emerald-100 rounded-full blur-3xl opacity-50"
+            ></div>
+
+            <img
+              src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?q=80&w=1200&auto=format&fit=crop"
+              class="relative z-10 rounded-[40px] w-full object-cover card-shadow"
+              alt="Vet Doctor"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- Services -->
+    <!-- ========================= -->
+
+    <section class="bg-white curve-section pt-24 pb-24 relative">
+      <div class="container mx-auto px-6 lg:px-10">
+        <!-- Heading -->
+        <div class="text-center max-w-3xl mx-auto reveal">
+          <span
+            class="text-emerald-500 font-bold uppercase tracking-widest text-sm"
+          >
+            Our Services
+          </span>
+
+          <h2 class="text-4xl lg:text-5xl font-extrabold text-[#102b63] mt-4">
+            Bringing Expert Veterinary Care Right to Your Doorstep
+          </h2>
+
+          <p class="mt-6 text-slate-600 leading-8">
+            Discover our range of premium veterinary services designed for
+            comfort, health, and stress-free care for your beloved pets.
+          </p>
+        </div>
+
+        <!-- Cards -->
+        <div class="grid md:grid-cols-2 xl:grid-cols-5 gap-7 mt-16">
+          <!-- Card -->
+          <div
+            class="service-card transition-all-custom bg-white rounded-[30px] p-8 text-center card-shadow reveal"
+          >
+            <div
+              class="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto text-emerald-500 text-3xl"
+            >
+              <i class="fa-solid fa-stethoscope"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mt-6 text-[#102b63]">
+              Physical Exams
+            </h3>
+
+            <p class="text-slate-600 leading-7 mt-4">
+              Comprehensive health checkups to ensure your pet stays healthy.
+            </p>
+          </div>
+
+          <!-- Card -->
+          <div
+            class="service-card transition-all-custom bg-white rounded-[30px] p-8 text-center card-shadow reveal"
+          >
+            <div
+              class="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto text-emerald-500 text-3xl"
+            >
+              <i class="fa-solid fa-syringe"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mt-6 text-[#102b63]">Vaccinations</h3>
+
+            <p class="text-slate-600 leading-7 mt-4">
+              Preventative care solutions for long-term pet wellness.
+            </p>
+          </div>
+
+          <!-- Card -->
+          <div
+            class="service-card transition-all-custom bg-white rounded-[30px] p-8 text-center card-shadow reveal"
+          >
+            <div
+              class="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto text-emerald-500 text-3xl"
+            >
+              <i class="fa-solid fa-dog"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mt-6 text-[#102b63]">
+              Senior Pet Care
+            </h3>
+
+            <p class="text-slate-600 leading-7 mt-4">
+              Gentle support and management for aging pets and companions.
+            </p>
+          </div>
+
+          <!-- Card -->
+          <div
+            class="service-card transition-all-custom bg-white rounded-[30px] p-8 text-center card-shadow reveal"
+          >
+            <div
+              class="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto text-emerald-500 text-3xl"
+            >
+              <i class="fa-solid fa-house-medical"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mt-6 text-[#102b63]">Home Visits</h3>
+
+            <p class="text-slate-600 leading-7 mt-4">
+              Stress-free in-home veterinary appointments for your pets.
+            </p>
+          </div>
+
+          <!-- Card -->
+          <div
+            class="service-card transition-all-custom bg-white rounded-[30px] p-8 text-center card-shadow reveal"
+          >
+            <div
+              class="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto text-emerald-500 text-3xl"
+            >
+              <i class="fa-solid fa-heart-circle-check"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mt-6 text-[#102b63]">Wellness Care</h3>
+
+            <p class="text-slate-600 leading-7 mt-4">
+              Personalized care plans to keep your pet active and healthy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- Testimonials -->
+    <!-- ========================= -->
+
+    <section class="py-24 bg-[#f8fbfa]">
+      <div class="container mx-auto px-6 lg:px-10">
+        <div class="text-center max-w-3xl mx-auto reveal">
+          <span
+            class="text-emerald-500 font-bold uppercase tracking-widest text-sm"
+          >
+            Testimonials
+          </span>
+
+          <h2 class="text-4xl lg:text-5xl font-extrabold text-[#102b63] mt-4">
+            What Pet Parents Are Saying
+          </h2>
+        </div>
+
+        <!-- Slider -->
+        <div class="swiper mySwiper mt-16 reveal">
+          <div class="swiper-wrapper">
+            <!-- Slide -->
+            <div class="swiper-slide">
+              <div class="bg-white rounded-[30px] p-8 card-shadow">
+                <div class="flex items-center gap-4">
+                  <img
+                    src="https://randomuser.me/api/portraits/women/44.jpg"
+                    class="w-16 h-16 rounded-full object-cover"
+                    alt=""
+                  />
+
+                  <div>
+                    <h4 class="font-bold text-[#102b63]">Theresa & Lucy</h4>
+
+                    <div class="text-yellow-400 mt-1">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="mt-6 text-slate-600 leading-8">
+                  Absolutely wonderful service. The entire experience felt calm,
+                  caring, and incredibly professional for our beloved pet.
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide -->
+            <div class="swiper-slide">
+              <div class="bg-white rounded-[30px] p-8 card-shadow">
+                <div class="flex items-center gap-4">
+                  <img
+                    src="https://randomuser.me/api/portraits/men/32.jpg"
+                    class="w-16 h-16 rounded-full object-cover"
+                    alt=""
+                  />
+
+                  <div>
+                    <h4 class="font-bold text-[#102b63]">Noah & Bella</h4>
+
+                    <div class="text-yellow-400 mt-1">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="mt-6 text-slate-600 leading-8">
+                  The at-home visit made everything stress-free for our dog.
+                  Highly recommend this caring veterinary team.
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide -->
+            <div class="swiper-slide">
+              <div class="bg-white rounded-[30px] p-8 card-shadow">
+                <div class="flex items-center gap-4">
+                  <img
+                    src="https://randomuser.me/api/portraits/women/68.jpg"
+                    class="w-16 h-16 rounded-full object-cover"
+                    alt=""
+                  />
+
+                  <div>
+                    <h4 class="font-bold text-[#102b63]">George & Max</h4>
+
+                    <div class="text-yellow-400 mt-1">
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="mt-6 text-slate-600 leading-8">
+                  Outstanding experience from start to finish. Friendly,
+                  knowledgeable, and very compassionate.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="swiper-pagination mt-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- Process -->
+    <!-- ========================= -->
+
+    <section class="py-24 bg-white">
+      <div class="container mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-4 gap-10 items-center">
+          <!-- Left -->
+          <div class="reveal">
+            <span
+              class="text-emerald-500 font-bold uppercase tracking-widest text-sm"
+            >
+              Easy As 1, 2, 3
+            </span>
+
+            <h2
+              class="text-4xl font-extrabold text-[#102b63] mt-4 leading-tight"
+            >
+              Compassionate Vet Care Brought to You
+            </h2>
+
+            <p class="mt-6 text-slate-600 leading-8">
+              Easily schedule an appointment and experience stress-free
+              veterinary care from the comfort of your home.
+            </p>
+          </div>
+
+          <!-- Steps -->
+          <div class="lg:col-span-3">
+            <div class="grid md:grid-cols-3 gap-10">
+              <!-- Step -->
+              <div class="text-center relative reveal">
+                <div
+                  class="w-28 h-28 rounded-full border-4 border-emerald-100 flex items-center justify-center mx-auto text-emerald-500 text-4xl bg-white soft-shadow"
+                >
+                  <i class="fa-regular fa-calendar-check"></i>
+                </div>
+
+                <h3 class="mt-6 text-xl font-bold text-[#102b63]">
+                  Book Appointment
+                </h3>
+
+                <p class="mt-3 text-slate-600">
+                  Schedule a convenient time that works best for you.
+                </p>
+              </div>
+
+              <!-- Step -->
+              <div class="text-center relative reveal">
+                <div
+                  class="w-28 h-28 rounded-full border-4 border-emerald-100 flex items-center justify-center mx-auto text-emerald-500 text-4xl bg-white soft-shadow"
+                >
+                  <i class="fa-solid fa-house"></i>
+                </div>
+
+                <h3 class="mt-6 text-xl font-bold text-[#102b63]">
+                  We Visit Home
+                </h3>
+
+                <p class="mt-3 text-slate-600">
+                  Our vet comes directly to your home with everything needed.
+                </p>
+              </div>
+
+              <!-- Step -->
+              <div class="text-center relative reveal">
+                <div
+                  class="w-28 h-28 rounded-full border-4 border-emerald-100 flex items-center justify-center mx-auto text-emerald-500 text-4xl bg-white soft-shadow"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </div>
+
+                <h3 class="mt-6 text-xl font-bold text-[#102b63]">
+                  Expert Pet Care
+                </h3>
+
+                <p class="mt-3 text-slate-600">
+                  Personalized medical attention for your beloved pet.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- Service Area -->
+    <!-- ========================= -->
+    <section class="py-24 bg-[#f8fbfa]">
+      <div class="container mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+          <!-- Left Map -->
+          <div
+            class="lg:col-span-2 bg-white rounded-[30px] overflow-hidden card-shadow reveal h-[380px]"
+          >
+            <iframe
+              src="https://www.google.com/maps?q=Cumberland+Rd,+Pascoe+Vale+VIC+3044&output=embed"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+          </div>
+
+          <!-- Right Cards -->
+          <div class="flex flex-col gap-6">
+            <!-- Service Area -->
+            <div
+              class="bg-white rounded-[30px] p-7 card-shadow reveal h-[177px] flex flex-col justify-center"
+            >
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl"
+              >
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+
+              <h3 class="text-xl font-bold mt-4 text-[#102b63]">
+                Service Area
+              </h3>
+
+              <p class="mt-2 text-slate-600 leading-7 text-[15px]">
+                Cumberland Rd, Pascoe Vale VIC 3044
+              </p>
+            </div>
+
+            <!-- Contact -->
+            <div
+              class="bg-white rounded-[30px] p-7 card-shadow reveal h-[177px] flex flex-col justify-center"
+            >
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl"
+              >
+                <i class="fa-solid fa-phone"></i>
+              </div>
+
+              <h3 class="text-xl font-bold mt-4 text-[#102b63]">Contact Us</h3>
+
+              <p class="mt-2 text-slate-600 leading-7 text-[15px]">
+                0488 552 291
+                <br />
+                admin@mymobilevet.com
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- CTA Banner -->
+    <!-- ========================= -->
+
+    <section class="pb-24 bg-[#f8fbfa]">
+      <div class="container mx-auto px-6 lg:px-10">
+        <div class="blue-gradient rounded-[40px] overflow-hidden relative">
+          <div class="grid lg:grid-cols-2 gap-10 items-center">
+            <!-- Left -->
+            <div class="p-10 lg:p-16 text-white reveal">
+              <h2 class="text-4xl lg:text-5xl font-extrabold leading-tight">
+                Professional Pet Care Delivered to Your Doorstep
+              </h2>
+
+              <p class="mt-6 text-slate-200 leading-8">
+                Book a premium in-home veterinary consultation today and give
+                your pets the care they deserve.
+              </p>
+
+              <a
+                href="#"
+                class="inline-block mt-8 bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-full font-semibold transition-all-custom"
+              >
+                Book Appointment
+              </a>
+            </div>
+
+            <!-- Right -->
+            <div class="relative reveal mr-10">
+              <img
+                src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1200&auto=format&fit=crop"
+                class="w-full h-[352px] border-4 object-cover"
+                alt="dog and vet"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- Footer -->
+    <!-- ========================= -->
+
+    <footer class="bg-[#081b46] text-white pt-20 pb-10">
+      <div class="container mx-auto px-6 lg:px-10">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <!-- Logo -->
+          <div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-xl border-2 border-emerald-500 flex items-center justify-center text-emerald-500"
+              >
+                <i class="fa-solid fa-paw"></i>
+              </div>
+
+              <h2 class="text-2xl font-bold">My Mobile Vet</h2>
+            </div>
+
+            <p class="mt-6 text-slate-300 leading-8">
+              Compassionate veterinary care delivered directly to your home with
+              comfort, professionalism, and trust.
+            </p>
+          </div>
+
+          <!-- Links -->
+          <div>
+            <h3 class="text-xl font-bold mb-6">Quick Links</h3>
+
+            <ul class="space-y-4 text-slate-300">
+              <li><a href="#" class="hover:text-emerald-400">About</a></li>
+              <li><a href="#" class="hover:text-emerald-400">Services</a></li>
+              <li>
+                <a href="#" class="hover:text-emerald-400">Service Area</a>
+              </li>
+              <li><a href="#" class="hover:text-emerald-400">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-xl font-bold mb-6">Services</h3>
+
+            <ul class="space-y-4 text-slate-300">
+              <li>Physical Examinations</li>
+              <li>Vaccinations</li>
+              <li>Senior Pet Care</li>
+              <li>Home Visit Convenience</li>
+              <li>Preventative Wellness</li>
+            </ul>
+          </div>
+
+          <!-- Social -->
+          <div>
+            <h3 class="text-xl font-bold mb-6">Follow Us</h3>
+
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-emerald-500 transition-all-custom"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-emerald-500 transition-all-custom"
+              >
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-emerald-500 transition-all-custom"
+              >
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom -->
+        <div
+          class="border-t border-white/10 mt-16 pt-8 text-center text-slate-400"
+        >
+          © 2026 My Mobile Vet. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+      // =========================
+      // Mobile Menu
+      // =========================
+
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // =========================
+      // Sticky Navbar
+      // =========================
+
+      const navbar = document.getElementById("navbar");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("sticky-active");
+        } else {
+          navbar.classList.remove("sticky-active");
+        }
+      });
+
+      // =========================
+      // Swiper Slider
+      // =========================
+
+      const swiper = new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+
+        autoplay: {
+          delay: 4000,
+        },
+
+        breakpoints: {
+          768: {
+            slidesPerView: 2,
+          },
+
+          1024: {
+            slidesPerView: 3,
+          },
+        },
+      });
+
+      // =========================
+      // Scroll Reveal
+      // =========================
+
+      const reveals = document.querySelectorAll(".reveal");
+
+      function revealElements() {
+        reveals.forEach((el) => {
+          const windowHeight = window.innerHeight;
+          const elementTop = el.getBoundingClientRect().top;
+          const revealPoint = 100;
+
+          if (elementTop < windowHeight - revealPoint) {
+            el.classList.add("active");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", revealElements);
+      revealElements();
+    </script>
+  </body>
+</html>
